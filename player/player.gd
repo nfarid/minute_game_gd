@@ -13,7 +13,6 @@ func _physics_process(delta: float) -> void:
 	const SPRINT_SPEED := 11.25 * Constants.BLOCK_LENGTH
 	const ACCEL := 21.09375 * Constants.BLOCK_LENGTH
 	const SLOWING_DECEL := 14.0625 * Constants.BLOCK_LENGTH
-	const SKID_WALK_DECEL := 35.15625 * Constants.BLOCK_LENGTH
 	const SKID_RUN_DECEL := 70.3125 * Constants.BLOCK_LENGTH
 	const GRAVITY_JUMP := 42.1875 * Constants.BLOCK_LENGTH
 	const GRAVITY_FALL := 84.375 * Constants.BLOCK_LENGTH
@@ -32,8 +31,8 @@ func _physics_process(delta: float) -> void:
 
 	# P-meter
 	if is_on_floor():
-		var dp = Movement.P_METER_INC if absf(velocity.x) >= RUN_SPEED else -Movement.P_METER_DEC
-		_p_meter = clampf(_p_meter + dp * delta, 0.0, Movement.P_METER_MAX)
+		var dp = P_METER_INC if absf(velocity.x) >= RUN_SPEED else P_METER_DEC
+		_p_meter = clampf(_p_meter + dp * delta, 0.0, P_METER_MAX)
 
 	# Horizontal movement
 	if in_dir == 0.0: # Stops moving
