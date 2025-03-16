@@ -1,3 +1,18 @@
+
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+#Output
+out/
+
+# Hidden files
+.*
+!.gitignore
+!.gitmodules
+!.gitattributes
+
+#Tempory files
+tmp/
+_tmp/
+*~
