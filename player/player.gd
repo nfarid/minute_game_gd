@@ -1,4 +1,5 @@
 
+class_name Player
 extends CharacterBody2D
 
 var _coyote := 0.0

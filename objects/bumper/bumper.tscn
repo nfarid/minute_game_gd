@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://c1idrhpp24hb"]
+
+[ext_resource type="Script" uid="uid://ibluxakjyw20" path="res://objects/bumper/bumper.gd" id="1_pv4jy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e7a4i"]
+radius = 64.0
+
+[node name="Bumper" type="Area2D"]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_pv4jy")
+
+[node name="Sprite" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Circle" type="Polygon2D" parent="Sprite"]
+color = Color(0.956863, 0.568627, 0, 1)
+polygon = PackedVector2Array(0, -32, 8, -31, 16, -28, 23, -22, 28, -16, 31, -9, 32, 0, 31, 9, 28, 16, 23, 23, 16, 28, 9, 31, 0, 32, -8, 31, -16, 28, -22, 23, -28, 16, -31, 8, -32, 0, -31, -8, -28, -16, -22, -23, -16, -28, -8, -31)
+
+[node name="Star" type="Polygon2D" parent="Sprite"]
+color = Color(0.41, 1, 0.41, 1)
+polygon = PackedVector2Array(0, -32, 8, -8, 32, 0, 8, 8, 0, 32, -8, 8, -32, 0, -8, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_e7a4i")
+
+[connection signal="body_entered" from="." to="." method="_on_bounce"]
