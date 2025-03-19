@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://ene8gw87yt3o"]
+
+[ext_resource type="Texture2D" uid="uid://boy4ujdoqn833" path="res://objects/coin/coin.png" id="1_j830l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j830l"]
+radius = 16.0
+
+[node name="Coin" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_j830l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_j830l")
