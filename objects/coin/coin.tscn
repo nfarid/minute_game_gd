@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://ene8gw87yt3o"]
+[gd_scene load_steps=8 format=3 uid="uid://ene8gw87yt3o"]
 
 [ext_resource type="Script" uid="uid://djo4jwelxe55n" path="res://objects/coin/coin.gd" id="1_gp412"]
 [ext_resource type="Texture2D" uid="uid://boy4ujdoqn833" path="res://objects/coin/coin.png" id="1_j830l"]
@@ -6,6 +6,44 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j830l"]
 radius = 16.0
+
+[sub_resource type="Animation" id="Animation_2clvd"]
+resource_name = "float"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(0.5, 2, 0.5, 2, 0.5),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 4), Vector2(0, 0), Vector2(0, -4), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wquyp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3w70n"]
+_data = {
+&"RESET": SubResource("Animation_wquyp"),
+&"float": SubResource("Animation_2clvd")
+}
 
 [node name="Coin" type="Area2D"]
 collision_layer = 16
@@ -20,5 +58,11 @@ shape = SubResource("CircleShape2D_j830l")
 
 [node name="Sound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_2clvd")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_3w70n")
+}
+autoplay = "float"
 
 [connection signal="body_entered" from="." to="." method="_on_collect" flags=6 unbinds=1]
