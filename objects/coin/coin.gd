@@ -5,8 +5,8 @@ extends Area2D
 
 
 func _on_collect() -> void:
-	monitorable = false
-	monitoring = false
+	set_deferred("monitoring", false)
+	set_deferred("monitoring", false)
 	_sound.play()
 	await _sound.finished
 	queue_free()
