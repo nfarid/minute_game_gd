@@ -1,11 +1,15 @@
-[gd_scene load_steps=5 format=3 uid="uid://bgtbmgpg7850h"]
+[gd_scene load_steps=7 format=3 uid="uid://bgtbmgpg7850h"]
 
 [ext_resource type="Script" uid="uid://bkvuuvx87h1jn" path="res://player/player.gd" id="1_pv1xe"]
 [ext_resource type="Texture2D" uid="uid://cnfhy1xrhkqlj" path="res://player/player.png" id="2_rkbax"]
 [ext_resource type="PackedScene" uid="uid://cwfe46bkhaljj" path="res://player/player_camera.tscn" id="3_g1dw6"]
+[ext_resource type="AudioStream" uid="uid://ddt1ydc5n8pcs" path="res://player/lose.ogg" id="4_yw30f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_udc5l"]
 size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yw30f"]
+size = Vector2(30, 30)
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
@@ -19,3 +23,15 @@ shape = SubResource("RectangleShape2D_udc5l")
 texture = ExtResource("2_rkbax")
 
 [node name="PlayerCamera" parent="." instance=ExtResource("3_g1dw6")]
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_yw30f")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_yw30f")
+
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_dies" flags=6 unbinds=1]

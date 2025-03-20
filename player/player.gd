@@ -2,10 +2,32 @@
 class_name Player
 extends CharacterBody2D
 
+signal died
+
 var _coyote := 0.0
 var _is_jumping := false
 var _jump_buffer := 0.0
 var _p_meter := 0.0
+
+@onready var _death_sound := $DeathSound
+
+
+static func _jump_speed_b(x_spd_b : float) -> float:
+	# Note speed is in blocks per second
+	if x_spd_b < 1.875:
+		return 18.046875
+	elif x_spd_b < 3.75:
+		return 18.515625
+	elif x_spd_b < 5.625:
+		return 19.21875
+	elif x_spd_b < 7.5:
+		return 19.6875
+	elif x_spd_b < 9.375:
+		return 20.390625
+	elif x_spd_b < 11.25:
+		return 20.859375
+	else:
+		return 21.5625
 
 
 func _physics_process(delta: float) -> void:
@@ -72,19 +94,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-func _jump_speed_b(x_spd_b : float) -> float:
-	# Note speed is in blocks per second
-	if x_spd_b < 1.875:
-		return 18.046875
-	elif x_spd_b < 3.75:
-		return 18.515625
-	elif x_spd_b < 5.625:
-		return 19.21875
-	elif x_spd_b < 7.5:
-		return 19.6875
-	elif x_spd_b < 9.375:
-		return 20.390625
-	elif x_spd_b < 11.25:
-		return 20.859375
-	else:
-		return 21.5625
+func _on_dies() -> void:
+	_death_sound.play()
+	await _death_sound.finished
+	died.emit()
