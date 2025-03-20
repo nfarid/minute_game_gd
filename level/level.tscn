@@ -1,5 +1,6 @@
-[gd_scene load_steps=15 format=4 uid="uid://s70ar3a7hq5c"]
+[gd_scene load_steps=16 format=4 uid="uid://s70ar3a7hq5c"]
 
+[ext_resource type="Script" uid="uid://blo6eq00onfw6" path="res://level/level.gd" id="1_0v1st"]
 [ext_resource type="Texture2D" uid="uid://cejafrl8yvttn" path="res://level/block.png" id="1_5gx2l"]
 [ext_resource type="Texture2D" uid="uid://7nqiul3w6la8" path="res://level/spikes.png" id="2_qohg2"]
 [ext_resource type="PackedScene" uid="uid://bgtbmgpg7850h" path="res://player/player.tscn" id="3_qohg2"]
@@ -54,6 +55,7 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetScenesCollectionSource_ivpvi")
 
 [node name="Level" type="Node2D"]
+script = ExtResource("1_0v1st")
 
 [node name="Tiles" type="TileMapLayer" parent="."]
 position = Vector2(1, 0)
@@ -106,3 +108,4 @@ script = ExtResource("7_ivpvi")
 [connection signal="body_entered" from="Coins/@Area2D@24574" to="Coins/@Area2D@24574" method="_on_collect" flags=6 unbinds=1]
 [connection signal="body_entered" from="Coins/@Area2D@24575" to="Coins/@Area2D@24575" method="_on_collect" flags=6 unbinds=1]
 [connection signal="body_entered" from="Coins/@Area2D@24576" to="Coins/@Area2D@24576" method="_on_collect" flags=6 unbinds=1]
+[connection signal="died" from="Player" to="." method="_on_player_died"]
