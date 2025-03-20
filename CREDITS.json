@@ -11,6 +11,17 @@
 			"source page": "https://freesound.org/people/juskiddink/sounds/140867/",
 			"license name": "CC BY 4.0",
 			"license page": "https://creativecommons.org/licenses/by/4.0/legalcode.en"
+		},
+		{
+			"files": [
+				"res://objects/coin/coin.ogg"
+			],
+			"creator name": "combine2005",
+			"creator page": "https://freesound.org/people/combine2005/",
+			"source name": "Pickup_Coin56.wav",
+			"source page": "https://freesound.org/people/combine2005/sounds/456693/",
+			"license name": "CC0 1.0 Universal",
+			"license page": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en"
 		}
 	]
 }
