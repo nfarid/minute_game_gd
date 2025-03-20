@@ -1,8 +1,10 @@
-[gd_scene load_steps=7 format=4 uid="uid://s70ar3a7hq5c"]
+[gd_scene load_steps=9 format=4 uid="uid://s70ar3a7hq5c"]
 
 [ext_resource type="Texture2D" uid="uid://cejafrl8yvttn" path="res://level/block.png" id="1_5gx2l"]
 [ext_resource type="Texture2D" uid="uid://7nqiul3w6la8" path="res://level/spikes.png" id="2_qohg2"]
 [ext_resource type="PackedScene" uid="uid://bgtbmgpg7850h" path="res://player/player.tscn" id="3_qohg2"]
+[ext_resource type="PackedScene" uid="uid://c1idrhpp24hb" path="res://objects/bumper/bumper.tscn" id="4_vkbyq"]
+[ext_resource type="Texture2D" uid="uid://c6j5eyx12mxh0" path="res://level/background.png" id="5_ktfr2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vkbyq"]
 texture = ExtResource("1_5gx2l")
@@ -44,3 +46,18 @@ tile_set = SubResource("TileSet_yy828")
 
 [node name="Player" parent="." instance=ExtResource("3_qohg2")]
 position = Vector2(272, 400)
+
+[node name="Bumper" parent="." instance=ExtResource("4_vkbyq")]
+position = Vector2(496, 336)
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = -50
+
+[node name="TextureRect" type="TextureRect" parent="UILayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_ktfr2")
+stretch_mode = 1
