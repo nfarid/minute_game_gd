@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://c1idrhpp24hb"]
+[gd_scene load_steps=7 format=3 uid="uid://c1idrhpp24hb"]
 
 [ext_resource type="Script" uid="uid://ibluxakjyw20" path="res://objects/bumper/bumper.gd" id="1_pv4jy"]
 
@@ -8,13 +8,50 @@ radius = 64.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_pv4jy"]
 radius = 32.0
 
+[sub_resource type="Animation" id="Animation_pv4jy"]
+resource_name = "bounce"
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.75, 1.75), Vector2(2.25, 2.25), Vector2(1.75, 1.75), Vector2(2.25, 2.25), Vector2(1.75, 1.75), Vector2(2.25, 2.25), Vector2(1.75, 1.75), Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_1srqw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.8, 1.8)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0qebh"]
+_data = {
+&"RESET": SubResource("Animation_1srqw"),
+&"bounce": SubResource("Animation_pv4jy")
+}
+
 [node name="Bumper" type="Area2D"]
 collision_layer = 32
 collision_mask = 2
 script = ExtResource("1_pv4jy")
 
 [node name="Sprite" type="Node2D" parent="."]
-scale = Vector2(2, 2)
+scale = Vector2(1.8, 1.8)
 
 [node name="Circle" type="Polygon2D" parent="Sprite"]
 color = Color(0.956863, 0.568627, 0, 1)
@@ -31,5 +68,10 @@ shape = SubResource("CircleShape2D_e7a4i")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 shape = SubResource("CircleShape2D_pv4jy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0qebh")
+}
 
 [connection signal="body_entered" from="." to="." method="_on_bounce"]

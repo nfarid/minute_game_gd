@@ -1,6 +1,8 @@
 
 extends Area2D
 
+@onready var _animation := $AnimationPlayer
+
 
 func _physics_process(delta: float) -> void:
 	for player: Player in get_overlapping_bodies():
@@ -18,3 +20,5 @@ func _on_bounce(body: Node2D) -> void:
 	
 	var normal := (player.global_position - global_position).normalized()
 	player.velocity = player.velocity.bounce(normal) * 2.0
+	
+	_animation.play(&"bounce")
