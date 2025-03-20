@@ -2,6 +2,7 @@
 extends Area2D
 
 @onready var _animation := $AnimationPlayer
+@onready var _sound := $Sound
 
 
 func _physics_process(delta: float) -> void:
@@ -22,3 +23,5 @@ func _on_bounce(body: Node2D) -> void:
 	player.velocity = player.velocity.bounce(normal) * 2.0
 	
 	_animation.play(&"bounce")
+	_animation.seek(0.0)
+	_sound.play()

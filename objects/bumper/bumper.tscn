@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://c1idrhpp24hb"]
+[gd_scene load_steps=8 format=3 uid="uid://c1idrhpp24hb"]
 
 [ext_resource type="Script" uid="uid://ibluxakjyw20" path="res://objects/bumper/bumper.gd" id="1_pv4jy"]
+[ext_resource type="AudioStream" uid="uid://cme6nqc1rf7ge" path="res://objects/bumper/boing.ogg" id="2_1srqw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e7a4i"]
 radius = 64.0
@@ -73,5 +74,8 @@ shape = SubResource("CircleShape2D_pv4jy")
 libraries = {
 &"": SubResource("AnimationLibrary_0qebh")
 }
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_1srqw")
 
 [connection signal="body_entered" from="." to="." method="_on_bounce"]
