@@ -1,3 +1,16 @@
 {
-	"creator": "ytnuf"
+	"creator": "nf",
+	"assets": [
+		{
+			"files": [
+				"res://objects/bumper/boing.ogg"
+			],
+			"creator name": "juskiddink",
+			"creator page": "https://freesound.org/people/juskiddink/",
+			"source name": "Boing.wav",
+			"source page": "https://freesound.org/people/juskiddink/sounds/140867/",
+			"license name": "CC BY 4.0",
+			"license page": "https://creativecommons.org/licenses/by/4.0/legalcode.en"
+		}
+	]
 }
