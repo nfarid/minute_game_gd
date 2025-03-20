@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://s70ar3a7hq5c"]
+[gd_scene load_steps=15 format=4 uid="uid://s70ar3a7hq5c"]
 
 [ext_resource type="Texture2D" uid="uid://cejafrl8yvttn" path="res://level/block.png" id="1_5gx2l"]
 [ext_resource type="Texture2D" uid="uid://7nqiul3w6la8" path="res://level/spikes.png" id="2_qohg2"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ene8gw87yt3o" path="res://objects/coin/coin.tscn" id="4_44x8d"]
 [ext_resource type="PackedScene" uid="uid://c1idrhpp24hb" path="res://objects/bumper/bumper.tscn" id="4_vkbyq"]
 [ext_resource type="Texture2D" uid="uid://c6j5eyx12mxh0" path="res://level/background.png" id="5_ktfr2"]
+[ext_resource type="Script" uid="uid://j5x4did8foab" path="res://level/countdown.gd" id="7_ivpvi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vkbyq"]
 texture = ExtResource("1_5gx2l")
@@ -81,14 +82,27 @@ grow_vertical = 2
 texture = ExtResource("5_ktfr2")
 stretch_mode = 1
 
+[node name="Countdown" type="Label" parent="UILayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -98.0
+offset_right = 98.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.87, 0.3045, 0, 1)
+theme_override_font_sizes/font_size = 96
+text = "ABC"
+script = ExtResource("7_ivpvi")
+
 [connection signal="body_entered" from="Coins/Coin" to="Coins/Coin" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@66947" to="Coins/@Area2D@66947" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@66948" to="Coins/@Area2D@66948" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@66950" to="Coins/@Area2D@66950" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@66951" to="Coins/@Area2D@66951" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@66952" to="Coins/@Area2D@66952" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@66954" to="Coins/@Area2D@66954" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@66955" to="Coins/@Area2D@66955" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@66956" to="Coins/@Area2D@66956" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@66957" to="Coins/@Area2D@66957" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@68138" to="Coins/@Area2D@68138" method="_on_collect" flags=6 unbinds=1]
+[connection signal="body_entered" from="Coins/@Area2D@78529" to="Coins/@Area2D@78529" method="_on_collect" flags=6 unbinds=1]
+[connection signal="body_entered" from="Coins/@Area2D@78530" to="Coins/@Area2D@78530" method="_on_collect" flags=6 unbinds=1]
+[connection signal="body_entered" from="Coins/@Area2D@78531" to="Coins/@Area2D@78531" method="_on_collect" flags=6 unbinds=1]
+[connection signal="body_entered" from="Coins/@Area2D@78532" to="Coins/@Area2D@78532" method="_on_collect" flags=6 unbinds=1]
+[connection signal="body_entered" from="Coins/@Area2D@78533" to="Coins/@Area2D@78533" method="_on_collect" flags=6 unbinds=1]
+[connection signal="body_entered" from="Coins/@Area2D@78534" to="Coins/@Area2D@78534" method="_on_collect" flags=6 unbinds=1]
+[connection signal="body_entered" from="Coins/@Area2D@78535" to="Coins/@Area2D@78535" method="_on_collect" flags=6 unbinds=1]
+[connection signal="body_entered" from="Coins/@Area2D@78536" to="Coins/@Area2D@78536" method="_on_collect" flags=6 unbinds=1]
+[connection signal="body_entered" from="Coins/@Area2D@78537" to="Coins/@Area2D@78537" method="_on_collect" flags=6 unbinds=1]
+[connection signal="body_entered" from="Coins/@Area2D@78538" to="Coins/@Area2D@78538" method="_on_collect" flags=6 unbinds=1]
