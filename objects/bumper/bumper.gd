@@ -20,7 +20,9 @@ func _on_bounce(body: Node2D) -> void:
 	assert(player != null)
 	
 	var normal := (player.global_position - global_position).normalized()
-	player.velocity = player.velocity.bounce(normal) * 2.0
+	var dir := player.velocity.bounce(normal).normalized()
+	const SPEED := 30.0 * Constants.BLOCK_LENGTH
+	player.velocity = dir * SPEED
 	
 	_animation.play(&"bounce")
 	_animation.seek(0.0)
