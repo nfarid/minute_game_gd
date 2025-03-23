@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="minute_rush"
+config/name="simple_minute_rush"
 run/main_scene="uid://by0sar77j03l4"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
