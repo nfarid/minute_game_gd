@@ -44,6 +44,17 @@
 			"source page": "https://soundimage.org/action-3/",
 			"license name": "Soundimage International Public License",
 			"license page": "https://soundimage.org/sample-page/"
+		},
+		{
+			"files": [
+				"res://menu/decisions.mp3"
+			],
+			"creator name": "Eric Matyas",
+			"creator page": "https://soundimage.org",
+			"source name": "DECISIONS",
+			"source page": "https://soundimage.org/introspective/",
+			"license name": "Soundimage International Public License",
+			"license page": "https://soundimage.org/sample-page/"
 		}
 	]
 }
