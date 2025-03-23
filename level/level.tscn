@@ -68,7 +68,7 @@ tile_map_data = PackedByteArray("AAAKAAMAAAAAAAAAAQANAAAAAAAAAAAAAQALAP7/AAAAAAA
 tile_set = SubResource("TileSet_44x8d")
 
 [node name="Coins" type="TileMapLayer" parent="."]
-tile_map_data = PackedByteArray("AAARAAoAAAAAAAAAAQASAAkAAAAAAAAAAQATAAgAAAAAAAAAAQAaAAoAAAAAAAAAAQAZAAkAAAAAAAAAAQAYAAgAAAAAAAAAAQACAAsAAAAAAAAAAQArAAMAAAAAAAAAAQAqAAQAAAAAAAAAAQAsAAMAAAAAAAAAAQAqAAUAAAAAAAAAAQAzAPf/AAAAAAAAAQAvAPD/AAAAAAAAAQApAOz/AAAAAAAAAQAhAO7/AAAAAAAAAQAcAOz/AAAAAAAAAQARAO7/AAAAAAAAAQABAOr/AAAAAAAAAQD5/+r/AAAAAAAAAQDj/+r/AAAAAAAAAQDW/+//AAAAAAAAAQDO//3/AAAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAARAAoAAAAAAAAAAQASAAkAAAAAAAAAAQATAAgAAAAAAAAAAQACAAsAAAAAAAAAAQArAAMAAAAAAAAAAQAqAAQAAAAAAAAAAQAsAAMAAAAAAAAAAQAqAAUAAAAAAAAAAQAzAPf/AAAAAAAAAQAvAPD/AAAAAAAAAQApAOz/AAAAAAAAAQAhAO7/AAAAAAAAAQAcAOz/AAAAAAAAAQARAO7/AAAAAAAAAQABAOr/AAAAAAAAAQD5/+r/AAAAAAAAAQDj/+r/AAAAAAAAAQDW/+//AAAAAAAAAQDO//3/AAAAAAAAAQAcAAoAAAAAAAAAAQAbAAkAAAAAAAAAAQA=")
 tile_set = SubResource("TileSet_0v1st")
 
 [node name="Player" parent="." instance=ExtResource("3_qohg2")]
@@ -157,9 +157,6 @@ position = Vector2(-1232, 40)
 [connection signal="body_entered" from="Coins/Coin" to="Coins/Coin" method="_on_collect" flags=6 unbinds=1]
 [connection signal="body_entered" from="Coins/@Area2D@21785" to="Coins/@Area2D@21785" method="_on_collect" flags=6 unbinds=1]
 [connection signal="body_entered" from="Coins/@Area2D@21786" to="Coins/@Area2D@21786" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@21787" to="Coins/@Area2D@21787" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@21788" to="Coins/@Area2D@21788" method="_on_collect" flags=6 unbinds=1]
-[connection signal="body_entered" from="Coins/@Area2D@21789" to="Coins/@Area2D@21789" method="_on_collect" flags=6 unbinds=1]
 [connection signal="body_entered" from="Coins/@Area2D@21790" to="Coins/@Area2D@21790" method="_on_collect" flags=6 unbinds=1]
 [connection signal="body_entered" from="Coins/@Area2D@21791" to="Coins/@Area2D@21791" method="_on_collect" flags=6 unbinds=1]
 [connection signal="body_entered" from="Coins/@Area2D@21792" to="Coins/@Area2D@21792" method="_on_collect" flags=6 unbinds=1]
@@ -176,4 +173,6 @@ position = Vector2(-1232, 40)
 [connection signal="body_entered" from="Coins/@Area2D@21803" to="Coins/@Area2D@21803" method="_on_collect" flags=6 unbinds=1]
 [connection signal="body_entered" from="Coins/@Area2D@21804" to="Coins/@Area2D@21804" method="_on_collect" flags=6 unbinds=1]
 [connection signal="body_entered" from="Coins/@Area2D@21805" to="Coins/@Area2D@21805" method="_on_collect" flags=6 unbinds=1]
+[connection signal="body_entered" from="Coins/@Area2D@24276" to="Coins/@Area2D@24276" method="_on_collect" flags=6 unbinds=1]
+[connection signal="body_entered" from="Coins/@Area2D@24277" to="Coins/@Area2D@24277" method="_on_collect" flags=6 unbinds=1]
 [connection signal="died" from="Player" to="." method="_on_player_died"]
