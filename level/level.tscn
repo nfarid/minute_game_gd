@@ -176,3 +176,4 @@ position = Vector2(-1232, 40)
 [connection signal="body_entered" from="Coins/@Area2D@24276" to="Coins/@Area2D@24276" method="_on_collect" flags=6 unbinds=1]
 [connection signal="body_entered" from="Coins/@Area2D@24277" to="Coins/@Area2D@24277" method="_on_collect" flags=6 unbinds=1]
 [connection signal="died" from="Player" to="." method="_on_player_died"]
+[connection signal="end_level" from="Goal" to="." method="_on_goal_end_level"]
