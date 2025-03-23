@@ -2,7 +2,9 @@
 extends Node2D
 
 var _all_coins_collected := false
+
 @onready var _coin_tilemap := $Coins
+@onready var _player = $Player
 
 
 func _process(_delta: float) -> void:
@@ -16,3 +18,7 @@ func _on_player_died() -> void:
 
 func _on_goal_end_level() -> void:
 	pass # Replace with function body.
+
+
+func _on_countdown_timeout() -> void:
+	_player.dies()

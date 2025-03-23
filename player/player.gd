@@ -94,7 +94,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-func _on_dies() -> void:
+func dies() -> void:
 	_death_sound.play()
 	await _death_sound.finished
 	died.emit()

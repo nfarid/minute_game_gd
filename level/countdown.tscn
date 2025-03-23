@@ -19,3 +19,5 @@ script = ExtResource("1_pt1lv")
 wait_time = 60.0
 one_shot = true
 autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
