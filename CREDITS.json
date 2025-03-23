@@ -33,6 +33,17 @@
 			"source page": "https://freesound.org/people/jens.enk/sounds/434612/",
 			"license name": "CC BY 3.0",
 			"license page": "https://creativecommons.org/licenses/by/3.0/legalcode.en"
+		},
+		{
+			"files": [
+				"res://level/the_pixeltown_grand_prix.mp3"
+			],
+			"creator name": "Eric Matyas",
+			"creator page": "https://soundimage.org",
+			"source name": "THE PIXELTOWN GRAND PRIX",
+			"source page": "https://soundimage.org/action-3/",
+			"license name": "Soundimage International Public License",
+			"license page": "https://soundimage.org/sample-page/"
 		}
 	]
 }
