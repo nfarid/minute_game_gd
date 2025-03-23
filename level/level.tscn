@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://s70ar3a7hq5c"]
+[gd_scene load_steps=18 format=4 uid="uid://s70ar3a7hq5c"]
 
 [ext_resource type="Script" uid="uid://blo6eq00onfw6" path="res://level/level.gd" id="1_0v1st"]
 [ext_resource type="Texture2D" uid="uid://cejafrl8yvttn" path="res://level/block.png" id="1_5gx2l"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c6j5eyx12mxh0" path="res://level/background.png" id="5_ktfr2"]
 [ext_resource type="PackedScene" uid="uid://drwsb6i3tjlto" path="res://level/countdown.tscn" id="8_6gtgk"]
 [ext_resource type="PackedScene" uid="uid://c46difh4ogwq0" path="res://objects/goal/goal.tscn" id="9_6gtgk"]
+[ext_resource type="AudioStream" uid="uid://0hku3pl5l7c4" path="res://level/the_pixeltown_grand_prix.mp3" id="10_cw150"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vkbyq"]
 texture = ExtResource("1_5gx2l")
@@ -90,6 +91,12 @@ stretch_mode = 1
 
 [node name="Goal" parent="." instance=ExtResource("9_6gtgk")]
 position = Vector2(-1232, 40)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_cw150")
+volume_db = -8.0
+pitch_scale = 1.09
+autoplay = true
 
 [connection signal="body_entered" from="Bumpers/Bumper" to="Bumpers/Bumper" method="_on_bounce"]
 [connection signal="body_entered" from="Bumpers/@Area2D@33095" to="Bumpers/@Area2D@33095" method="_on_bounce"]
