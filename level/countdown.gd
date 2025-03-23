@@ -1,9 +1,8 @@
 
 extends Label
 
-var _time_left := 60.0
+@onready var _timer := $Timer
 
 
-func _physics_process(delta: float) -> void:
-	_time_left -= delta
-	text = str(_time_left as int)
+func _process(_delta: float) -> void:
+	text = str(_timer.time_left as int)

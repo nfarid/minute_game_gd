@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ene8gw87yt3o" path="res://objects/coin/coin.tscn" id="4_44x8d"]
 [ext_resource type="PackedScene" uid="uid://c1idrhpp24hb" path="res://objects/bumper/bumper.tscn" id="4_vkbyq"]
 [ext_resource type="Texture2D" uid="uid://c6j5eyx12mxh0" path="res://level/background.png" id="5_ktfr2"]
-[ext_resource type="Script" uid="uid://j5x4did8foab" path="res://level/countdown.gd" id="7_ivpvi"]
+[ext_resource type="PackedScene" uid="uid://drwsb6i3tjlto" path="res://level/countdown.tscn" id="8_6gtgk"]
 [ext_resource type="PackedScene" uid="uid://c46difh4ogwq0" path="res://objects/goal/goal.tscn" id="9_6gtgk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vkbyq"]
@@ -86,18 +86,7 @@ grow_vertical = 2
 texture = ExtResource("5_ktfr2")
 stretch_mode = 1
 
-[node name="Countdown" type="Label" parent="UILayer"]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -98.0
-offset_right = 98.0
-offset_bottom = 137.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0.87, 0.3045, 0, 1)
-theme_override_font_sizes/font_size = 96
-text = "60"
-script = ExtResource("7_ivpvi")
+[node name="Countdown" parent="UILayer" instance=ExtResource("8_6gtgk")]
 
 [node name="Goal" parent="." instance=ExtResource("9_6gtgk")]
 position = Vector2(-1232, 40)
