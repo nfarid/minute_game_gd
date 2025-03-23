@@ -17,7 +17,7 @@ func _on_player_died() -> void:
 
 
 func _on_goal_end_level() -> void:
-	pass # Replace with function body.
+	get_tree().change_scene_to_file(&"uid://c5h1vohj0nbjo")
 
 
 func _on_countdown_timeout() -> void:
