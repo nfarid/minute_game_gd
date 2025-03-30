@@ -23,6 +23,7 @@ func _on_bounce(body: Node2D) -> void:
 	var dir := player.velocity.bounce(normal).normalized()
 	const SPEED := 30.0 * Constants.BLOCK_LENGTH
 	player.velocity = dir * SPEED
+	player.is_jumping = true
 	
 	_animation.play(&"bounce")
 	_animation.seek(0.0)

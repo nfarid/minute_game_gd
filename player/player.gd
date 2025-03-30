@@ -4,8 +4,9 @@ extends CharacterBody2D
 
 signal died
 
+var is_jumping := false
+
 var _coyote := 0.0
-var _is_jumping := false
 var _jump_buffer := 0.0
 var _p_meter := 0.0
 
@@ -80,15 +81,15 @@ func _physics_process(delta: float) -> void:
 	if _coyote >= 0.0 and _jump_buffer >= 0.0:
 		_coyote = 0.0
 		_jump_buffer = 0.0
-		_is_jumping = true
+		is_jumping = true
 		var x_spd_b := absf(velocity.x) / Constants.BLOCK_LENGTH
 		var jump_spd = _jump_speed_b(x_spd_b) * Constants.BLOCK_LENGTH
 		velocity.y = -jump_spd
 	elif is_on_floor() or Input.is_action_just_released(&"jump"):
-		_is_jumping = false
+		is_jumping = false
 
 	# Gravity
-	var gravity := GRAVITY_JUMP if _is_jumping else GRAVITY_FALL
+	var gravity := GRAVITY_JUMP if is_jumping else GRAVITY_FALL
 	velocity.y = minf(velocity.y + gravity * delta, MAX_FALL_SPEED)
 
 	move_and_slide()
